@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name            = "msianalyzer"
 dynamic         = ["version"]           
-description     = "Versatile pipeline for microsatellite instability (MSI) analysis and tandem-repeat profiling from sequencing reads."
+description     = "Versatile pipeline for microsatellite instability (MSI), EMAST and tandem-repeat analysis from sequencing reads."
 readme          = "README.md"
 authors         = [{name="Ting Zhai", email="tingzhai@hsph.harvard.edu"}]
 license         = { text = "MIT" }
 requires-python = ">=3.9"
 
-keywords        = ["bioinformatics", "MSI", "tandem repeat", "nanopore", "next-generation sequencing"]
+keywords        = ["bioinformatics", "MSI", "EMAST", "tandem repeat", "nanopore", "next-generation sequencing"]
 classifiers     = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
@@ -21,8 +21,8 @@ classifiers     = [
 
 dependencies = [
   "biopython>=1.83",
-  "pandas>=2.2",
-  "numpy>=2.0",
+  "pandas>=2.2,<3",
+  "numpy>=2.0,<2.5",
   "scipy>=1.13",
   "statsmodels>=0.14",
   "joblib>=1.4",
@@ -50,7 +50,9 @@ include = ["motif_pipeline*"]
 Homepage        = "https://github.com/NagelLabHub/msianalyzer"
 Source          = "https://github.com/NagelLabHub/msianalyzer"
 Tracker         = "https://github.com/NagelLabHub/msianalyzer/issues"
-Paper           = "https://doi.org/10.1101/2025.06.26.661510"
+Paper           = "https://doi.org/10.1016/j.jmb.2026.169812"
+Preprint        = "https://doi.org/10.1101/2025.06.26.661510"
+Changelog       = "https://github.com/NagelLabHub/msianalyzer/blob/main/CHANGELOG.md"
 
 [tool.setuptools_scm]
 version_scheme = "release-branch-semver"

@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "note": "Synthetic reads made by make_synthetic_example.py. They are not patient data. Run from the repository folder with: msianalyzer run-batch examples/emast/synthetic_example.json",
+  "markers": {
+    "D20S82_synthetic": {
+      "engine": "v2",
+      "enabled": true,
+      "motif": "AAAG",
+      "seq1": "GCCTTGATCACACCACTACA",
+      "seq2": "GTGGTCACTAAAGTTTCTGCT",
+      "reference": "refs/D20S82.fa",
+      "repeat_region": [81, 176],
+      "samples": {
+        "Normal": "synthetic/synthetic_normal_D20S82.fastq",
+        "Tumor": "synthetic/synthetic_tumor_D20S82.fastq"
+      },
+      "note": "Normal: one length, 96 bp. Tumor: 50% of the reads 96 bp, 30% one unit shorter (92 bp), 20% two units longer (104 bp)."
+    }
+  }
+}

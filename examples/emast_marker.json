@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "note": "EMAST markers for engine v2. Work on a copy of this file and give it a new name, for example my_markers.json. For each marker you use: write your own FASTQ files under samples (the first sample is the one the others are compared with), then change enabled to true. Check with: msianalyzer check my_markers.json. Run with: msianalyzer run-batch my_markers.json. Files are looked for next to this file first, so keep the folder emast/refs with it. Guide: docs/EMAST_GUIDE.md",
+  "settings": {
+    "min_depth": 50
+  },
+  "markers": {
+    "D20S82": {
+      "engine": "v2",
+      "enabled": false,
+      "motif": "AAAG",
+      "seq1": "GCCTTGATCACACCACTACA",
+      "seq2": "GTGGTCACTAAAGTTTCTGCT",
+      "reference": "emast/refs/D20S82.fa",
+      "repeat_region": [81, 176],
+      "samples": {
+        "Normal": "YOUR_FOLDER/D20S82_normal.fastq",
+        "Tumor": "YOUR_FOLDER/D20S82_tumor.fastq"
+      },
+      "settings": {},
+      "source": "Primers: GenBank L29944; Watson et al. 2016, doi:10.1002/cam4.709 (Table 1). Both primers match hg38 chr20:7181877-7182125 without a mismatch.",
+      "note": "Good first choice: enough unique sequence on both sides. The repeat has three AAAG runs, measured together (96 bp in hg38). hg38 has a longer repeat than most people, so compare tumor with normal, not with hg38."
+    },
+    "D20S85": {
+      "engine": "v2",
+      "enabled": false,
+      "motif": "AAAG",
+      "seq1": "GAGTATCCAGAGAGCTATTA",
+      "seq2": "ATTACAGTGTGAGACCCTG",
+      "reference": "emast/refs/D20S85.fa",
+      "repeat_region": [51, 120],
+      "samples": {
+        "Normal": "YOUR_FOLDER/D20S85_normal.fastq",
+        "Tumor": "YOUR_FOLDER/D20S85_tumor.fastq"
+      },
+      "settings": {"anchor_len": 18},
+      "source": "Primers: GenBank L29933; Watson et al. 2016, doi:10.1002/cam4.709 (Table 1). Both primers match hg38 chr20:39423064-39423209 without a mismatch.",
+      "note": "Only 7 bases lie between the repeat and seq2: do not trim primers from the reads. anchor_len 18 keeps reads that lost a few bases at the seq2 end. hg38 has a longer repeat than most people, so compare tumor with normal, not with hg38."
+    },
+    "D9S242": {
+      "engine": "v2",
+      "enabled": false,
+      "motif": "AAAG",
+      "seq1": "GTGAGAGTTCCTTCTGGC",
+      "seq2": "ACTCCAGTACAAGACTCTG",
+      "reference": "emast/refs/D9S242.fa",
+      "repeat_region": [81, 155],
+      "samples": {
+        "Normal": "YOUR_FOLDER/D9S242_normal.fastq",
+        "Tumor": "YOUR_FOLDER/D9S242_tumor.fastq"
+      },
+      "settings": {"anchor_len": 18},
+      "source": "Primers: GenBank L18467; Watson et al. 2016, doi:10.1002/cam4.709 (Table 1). Both primers match hg38 chr9:124106872-124107049 without a mismatch.",
+      "note": "Only 4 bases lie between the repeat and seq2: do not trim primers from the reads. anchor_len 18 keeps reads that lost a few bases at the seq2 end. A variant at the last base of seq1, carried by about 3% of alleles, can keep an allele from being copied."
+    },
+    "MYCL1": {
+      "engine": "v2",
+      "enabled": false,
+      "motif": "AAAG",
+      "seq1": "TGGCGAGACTCCATCAAAG",
+      "seq2": "CCTTTTAAGCTGCAACAATTTC",
+      "reference": "emast/refs/MYCL1.fa",
+      "repeat_region": [23, 124],
+      "samples": {
+        "Normal": "YOUR_FOLDER/MYCL1_normal.fastq",
+        "Tumor": "YOUR_FOLDER/MYCL1_tumor.fastq"
+      },
+      "settings": {"anchor_len": 18, "min_depth": 200},
+      "source": "Primers: Watson et al. 2016, doi:10.1002/cam4.709 (Table 1); Tseng-Rogenski et al. 2015, doi:10.1053/j.gastro.2014.11.027. Both primers match hg38 chr1:39917234-39917414 without a mismatch.",
+      "note": "repeat_region covers the AAAG repeat and the AAAAG repeat beside it (102 bp in hg38), so the result is their combined length. A shift of 4 bp points to AAAG, a shift of 5 bp to AAAAG. Aim for 200 or more measured reads: samples with fewer are marked low depth. Do not trim primers from the reads. anchor_len 18 keeps reads that lost a few bases at the seq2 end."
+    },
+    "D8S321": {
+      "engine": "v2",
+      "enabled": false,
+      "motif": "AAAG",
+      "seq1": "GATGAAAGAATGATAGATTACAG",
+      "seq2": "ATCTTCTCATGCCATATCTGC",
+      "reference": "emast/refs/D8S321.fa",
+      "repeat_region": [102, 175],
+      "samples": {
+        "Normal": "YOUR_FOLDER/D8S321_normal.fastq",
+        "Tumor": "YOUR_FOLDER/D8S321_tumor.fastq"
+      },
+      "settings": {},
+      "source": "Primers: Watson et al. 2016, doi:10.1002/cam4.709 (Table 1); Tseng-Rogenski et al. 2015, doi:10.1053/j.gastro.2014.11.027. Both primers match hg38 chr8:128361141-128361377 without a mismatch.",
+      "note": "repeat_region covers the AAAG repeat and the variable AAAAG repeat beside it (74 bp in hg38), so the result is their combined length. A shift of 4 bp points to AAAG, a shift of 5 bp to AAAAG."
+    }
+  }
+}

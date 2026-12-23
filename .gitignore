@@ -18,3 +18,9 @@ env/
 # Testing
 .pytest_cache/
 htmlcov/
+
+# Written by the build
+motif_pipeline/_version.py
+
+# Results
+output/

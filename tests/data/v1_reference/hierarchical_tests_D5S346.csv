@@ -1,0 +1,3 @@
+point_estimate,CI95,bootstrap_p,statistic,test,outcome,KO,WT,posterior_mean,CrI95,Pr_diff_gt0,p_two_sided
+5.190108892921959,"(4.794, 5.581)",0.0,mean,boot_mean,repeat_units,JQH95X_5,JQH95X_3,,,,
+,,,,beta_binom_indel,repeat_units,JQH95X_5,JQH95X_3,0.550746161614769,"(0.502, 0.599)",1.0,0.0

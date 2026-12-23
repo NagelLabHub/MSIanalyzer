@@ -1,0 +1,3 @@
+group_id	n_reads	n_support	num_alleles	allele1_units	allele1_bp	allele1_support	allele1_fraction	allele2_units	allele2_bp	allele2_support	allele2_fraction	genotype_str	model	confidence	status	reason
+RQ4DWT_3	411	199	2	19	38	114	0.2773722627737226	21	42	85	0.20681265206812652	19(114);21(85)	peak	0.427	bi-allelic	sep=2, f2=0.21
+RQ4DWT_5	393	189	2	20	40	110	0.27989821882951654	19	38	79	0.2010178117048346	20(110);19(79)	peak	0.418	bi-allelic	sep=1, f2=0.20

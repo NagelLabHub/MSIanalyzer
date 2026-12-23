@@ -2,52 +2,63 @@
 Typer CLI wrappers for Motif-Pipeline.
 """
 from __future__ import annotations
-import json
+import contextlib
 import pathlib
-from typing import Optional
+import shlex
+import sys
+from typing import List, Optional
 
 import typer
 
-from .driver import run_marker_pipeline, run_batch_pipeline
+from .driver import run_marker_pipeline, run_batch_pipeline, check_config, user_errors, OUTCOMES
+from ..config import check_file_entries, load_config, parse_overrides, select_marker
 from ..viz.pileup import pileup_run_pipeline, plot_indel_profile
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Helpers
 # ──────────────────────────────────────────────────────────────────────────────
-def _load_json(path: pathlib.Path) -> dict:
-    """Load JSON, falling back to json5/yaml if installed, with a clear error."""
-    txt = path.read_text()
+@contextlib.contextmanager
+def _clean_errors():
+    """Print problems that the user can correct as one message, without Python details, and exit with code 1."""
     try:
-        return json.loads(txt)
-    except json.JSONDecodeError as e:  # pragma: no cover
-        try:
-            import json5
-            return json5.loads(txt)
-        except Exception:
-            typer.secho(f"❌ JSON parse error in {path} – {e}", fg=typer.colors.RED)
-            raise typer.Exit(1)
+        yield
+    except Exception as e:
+        if not isinstance(e, user_errors()):
+            raise
+        sys.stdout.flush()                      # keep the message below the lines it refers to
+        typer.secho(f"❌ {e}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(1)
 
 
-def _extract_marker_cfg(marker: str, cfg: dict) -> dict:
-    """
-    Accept three layouts:
+def _command_line(*parts) -> str:
+    """The command as text, for run_parameters.json. Options that engine v2 does not use are not listed."""
+    return "msianalyzer " + shlex.join(str(p) for p in parts)
 
-    1. flat:        {"seq1": "..."}
-    2. wrapped:     {"BAT25": {...}}
-    3. manifest:    {"markers": {"BAT25": {...}}, ...globals }
-    """
-    if "markers" in cfg and marker in cfg["markers"]:
-        return cfg["markers"][marker]
-    if marker in cfg and isinstance(cfg[marker], dict):
-        return cfg[marker]
-    # already flat
-    return cfg
+
+def _set_options(items) -> list:
+    return [part for item in items or [] for part in ("--set", item)]
+
+
+SET_OPTION = typer.Option(
+    None, "--set", metavar="NAME=VALUE",
+    help="Change an engine v2 setting for this run, for example --set anchor_len=30. Can be given several times.",
+)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Typer app
 # ──────────────────────────────────────────────────────────────────────────────
-app = typer.Typer(add_completion=False, help="Motif-Pipeline CLI")
+class _App(typer.Typer):
+    """The command line app. A sign that the terminal or the output file cannot hold is printed as "?"."""
+
+    def __call__(self, *args, **kwargs):
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(errors="replace")
+        return super().__call__(*args, **kwargs)
+
+
+app = _App(add_completion=False, help="Motif-Pipeline CLI")
 
 # ------------------------------------------------------------------ run-marker
 @app.command("run-marker")
@@ -62,7 +73,7 @@ def run_marker(
     outcomes: str = typer.Option(
         "repeat_units",
         "--outcomes",
-        help="Comma-sep outcome list: repeat_units,amplicon_len,interruptions…",
+        help=f"Comma-separated outcomes. Possible names: {', '.join(OUTCOMES)}",
     ),
     skip_tests: bool = typer.Option(
         True, "--skip-tests/--run-tests", help="Skip hierarchical tests"
@@ -71,20 +82,27 @@ def run_marker(
         False, "--skip-variant-summary", help="Skip variant-signature summary/plots"
     ),
     threads: int = typer.Option(1, "--threads", help="CPU cores (default 1)"),
+    set_: Optional[List[str]] = SET_OPTION,
 ):
     """Process one marker."""
-    cfg_all = _load_json(config)
-    cfg     = _extract_marker_cfg(marker, cfg_all)
-    cfg["outcome_cols"] = [c.strip() for c in outcomes.split(",") if c.strip()]
+    with _clean_errors():
+        data = load_config(config)
+        cfg, file_cfg = select_marker(data, marker)
+        check_file_entries(data)
+        cfg = {**cfg, "outcome_cols": [c.strip() for c in outcomes.split(",") if c.strip()]}
+        gmap = load_config(group_map, labels=True) if group_map else None
 
-    gmap = json.loads(group_map.read_text()) if group_map else None
-
-    run_marker_pipeline(
-        marker, cfg, gmap,
-        do_hierarchical_tests=not skip_tests,
-        do_variant_summary=not skip_variant_summary, 
-        num_workers=threads,
-    )
+        run_marker_pipeline(
+            marker, cfg, gmap,
+            do_hierarchical_tests=not skip_tests,
+            do_variant_summary=not skip_variant_summary,
+            num_workers=threads,
+            overrides=parse_overrides(set_),
+            file_cfg=file_cfg,
+            config_dir=config.parent,
+            command=_command_line("run-marker", marker, config, *(("--group-map", group_map) if group_map else ()),
+                                  *_set_options(set_), *(("--threads", threads) if threads != 1 else ())),
+        )
 
 # ------------------------------------------------------------------ run-batch
 @app.command("run-batch")
@@ -97,9 +115,24 @@ def run_batch(
         False, "--skip-variant-summary", help="Skip variant-signature summary/plots"
     ),
     threads: int = typer.Option(1, "--threads", help="CPU cores per marker"),
+    set_: Optional[List[str]] = SET_OPTION,
 ):
     """Run every marker in a manifest JSON (see README for schema)."""
-    run_batch_pipeline(manifest, skip_tests=skip_tests, skip_variant_summary=skip_variant_summary,global_threads=threads)
+    with _clean_errors():
+        run_batch_pipeline(
+            manifest, skip_tests=skip_tests, skip_variant_summary=skip_variant_summary, global_threads=threads,
+            overrides=parse_overrides(set_),
+            command=_command_line("run-batch", manifest, *_set_options(set_),
+                                  *(("--threads", threads) if threads != 1 else ())),
+        )
+
+# ------------------------------------------------------------------ check
+@app.command("check")
+def check(config: pathlib.Path):
+    """Check a config file without running it: engine, primers, repeat, anchors and FASTQ files of every marker."""
+    with _clean_errors():
+        if check_config(config):
+            raise typer.Exit(1)
 
 # ------------------------------------------------------------------ pile-up
 @app.command("pileup")

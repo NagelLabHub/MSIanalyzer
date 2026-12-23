@@ -18,12 +18,48 @@ keywords:
   - nanopore sequencing
   - single nucleotide resolution
   - MSI
+  - EMAST
+  - tetranucleotide repeat
   - colorectal cancer
   - bioinformatics
 type: software
-date-released: 2025-06-28
-version: "1.0.0"
+# Software version and its release date. Change both for every release.
+date-released: 2026-12-23
+version: "2.0.0"
 license: MIT
 repository-code: https://github.com/NagelLabHub/msianalyzer
-url: https://www.biorxiv.org/content/10.1101/2025.06.26.661510v1
-doi: 10.1101/2025.06.26.661510
+url: https://doi.org/10.1016/j.jmb.2026.169812
+preferred-citation:
+  type: article
+  title: "MSIanalyzer: Targeted Nanopore Sequencing Enables Single Nucleotide Resolution Analysis of Microsatellite Instability Diversity"
+  authors:
+    - family-names: Zhai
+      given-names: T.
+    - family-names: Cheong
+      given-names: A.
+    - family-names: Laverty
+      given-names: D. J.
+    - family-names: Nagel
+      given-names: Z. D.
+  journal: "Journal of Molecular Biology"
+  year: 2026
+  volume: 438
+  issue: 15
+  start: "169812"
+  doi: 10.1016/j.jmb.2026.169812
+  url: https://doi.org/10.1016/j.jmb.2026.169812
+references:
+  - type: article
+    title: "MSIanalyzer: Targeted Nanopore Sequencing Enables Single Nucleotide Resolution Analysis of Microsatellite Instability Diversity"
+    authors:
+      - family-names: Zhai
+        given-names: T.
+      - family-names: Laverty
+        given-names: D. J.
+      - family-names: Nagel
+        given-names: Z. D.
+    journal: "bioRxiv"
+    year: 2025
+    notes: "Preprint of the article"
+    doi: 10.1101/2025.06.26.661510
+    url: https://www.biorxiv.org/content/10.1101/2025.06.26.661510v1

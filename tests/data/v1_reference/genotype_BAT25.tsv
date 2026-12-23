@@ -1,0 +1,3 @@
+group_id	n_reads	n_support	num_alleles	allele1_units	allele1_bp	allele1_support	allele1_fraction	allele2_units	allele2_bp	allele2_support	allele2_fraction	genotype_str	model	confidence	status	reason
+BVSBWG_3	365	59	1	32	32	59	0.16164383561643836			0	0.0	32(59)	peak	-0.677	mono-allelic	minor<0.2
+BVSBWG_5	402	65	1	29	29	65	0.16169154228855723			0	0.0	29(65)	peak	-0.677	mono-allelic	minor<0.2
