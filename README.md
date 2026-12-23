@@ -96,7 +96,3 @@ The [EMAST guide](docs/EMAST_GUIDE.md) explains how to choose or design a marker
 If you use this software, please cite: 
 
 Zhai T, Cheong A, Laverty DJ, Nagel ZD. MSIanalyzer: Targeted Nanopore Sequencing Enables Single Nucleotide Resolution Analysis of Microsatellite Instability Diversity. *J Mol Biol* 2026;438(15):169812. https://doi.org/10.1016/j.jmb.2026.169812
-
-Preprint: Ting Zhai, Daniel J. Laverty, Zachary D. Nagel (2025). MSIanalyzer: Targeted Nanopore Sequencing Enables Single Nucleotide Resolution Analysis of Microsatellite Instability Diversity. *bioRxiv* 2025.06.26.661510. https://doi.org/10.1101/2025.06.26.661510
-
-The article describes MSI analysis. If you use engine v2, please also state the software version and that engine v2 was used.
